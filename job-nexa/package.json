@@ -1,0 +1,25 @@
+{
+  "name": "job-nexa",
+  "version": "2.1.0",
+  "description": "Job Nexa — AI-Powered IT Job Finder & Resume Intelligence Platform",
+  "private": true,
+  "scripts": {
+    "start": "node server/src/server.js",
+    "server": "node server/src/server.js",
+    "client": "npm run dev --prefix client",
+    "build:client": "npm run build --prefix client",
+    "build": "npm run build:client",
+    "dev": "node server/src/server.js"
+  },
+  "keywords": [
+    "ai-job-search",
+    "resume-studio",
+    "ats-analyzer",
+    "career-intelligence",
+    "interview-prep",
+    "recruiter-platform",
+    "job-verification"
+  ],
+  "author": "Antigravity Autonomous Engineering Agent",
+  "license": "MIT"
+}

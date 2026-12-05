@@ -1,0 +1,38 @@
+name: CI/CD Build, Test & Release
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install & Build Frontend
+        working-directory: client
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Server Dependencies & Run Migration Check
+        working-directory: server
+        run: |
+          npm ci
+          node scripts/migrate.js
+
+      - name: Run Unit, Integration & Security Tests
+        working-directory: server
+        run: node --test tests/platform.test.js
+
+      - name: Build Production Docker Image
+        if: github.ref == 'refs/heads/main'
+        run: docker build -t nexcareer-it-platform:${{ github.sha }} .

@@ -1,0 +1,22 @@
+{
+  "name": "Job Nexa — AI IT Job Finder & Resume Intelligence Platform",
+  "short_name": "Job Nexa",
+  "description": "AI-powered IT Job Finder and Resume Intelligence Platform for students, freshers, and software professionals.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

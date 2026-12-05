@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="dark"] {
+  --bg-app: #0B1220;
+  --bg-ambient: radial-gradient(ellipse 80% 45% at 50% -8%, rgba(49, 94, 244, 0.16), transparent 70%);
+  --bg-surface: #111C32;
+  --bg-banner: linear-gradient(135deg, #0B1220 0%, #111C32 62%, #162545 100%);
+  --bg-card: #111C32;
+  --bg-subtle: #0D1628;
+  --bg-hover: #172542;
+  --border-subtle: rgba(220, 227, 237, 0.14);
+  --border-strong: rgba(109, 145, 255, 0.45);
+  --text-primary: #F7F9FC;
+  --text-secondary: #DCE3ED;
+  --text-muted: #8A96A8;
+  --text-link: #6D91FF;
+  --brand-primary: #315EF4;
+  --brand-hover: #4770F7;
+  --brand-soft: #6D91FF;
+  --brand-tint: rgba(49, 94, 244, 0.16);
+  --status-success: #16A36A;
+  --status-success-bg: rgba(22, 163, 106, 0.14);
+  --status-success-border: rgba(22, 163, 106, 0.35);
+  --status-warning: #E9A23B;
+  --status-warning-bg: rgba(233, 162, 59, 0.14);
+  --status-warning-border: rgba(233, 162, 59, 0.36);
+  --status-error: #DC5353;
+  --status-error-bg: rgba(220, 83, 83, 0.14);
+  --status-error-border: rgba(220, 83, 83, 0.36);
+  --card-shadow: 0 10px 28px rgba(3, 8, 20, 0.42);
+}
+
+html[data-theme="light"] {
+  --bg-app: #F7F9FC;
+  --bg-ambient: radial-gradient(ellipse 80% 42% at 50% -8%, rgba(49, 94, 244, 0.08), transparent 70%);
+  --bg-surface: #0B1220;
+  --bg-banner: linear-gradient(135deg, #0B1220 0%, #111C32 68%, #1B2C4E 100%);
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EFF3F9;
+  --bg-hover: #E5ECF6;
+  --border-subtle: #DCE3ED;
+  --border-strong: rgba(49, 94, 244, 0.42);
+  --text-primary: #0B1220;
+  --text-secondary: #111C32;
+  --text-muted: #556277;
+  --text-link: #315EF4;
+  --brand-primary: #315EF4;
+  --brand-hover: #254EDB;
+  --brand-soft: #6D91FF;
+  --brand-tint: rgba(49, 94, 244, 0.09);
+  --status-success: #16A36A;
+  --status-success-bg: rgba(22, 163, 106, 0.10);
+  --status-success-border: rgba(22, 163, 106, 0.30);
+  --status-warning: #B77416;
+  --status-warning-bg: rgba(233, 162, 59, 0.13);
+  --status-warning-border: rgba(233, 162, 59, 0.35);
+  --status-error: #DC5353;
+  --status-error-bg: rgba(220, 83, 83, 0.10);
+  --status-error-border: rgba(220, 83, 83, 0.30);
+  --card-shadow: 0 4px 18px rgba(11, 18, 32, 0.06);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-app);
+    background-image: var(--bg-ambient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+}
+
+/* Semantic Premium Surfaces */
+.navy-surface,
+.premium-banner {
+  background: var(--bg-banner);
+  color: #F7F9FC;
+  border: 1px solid rgba(109, 145, 255, 0.22);
+  box-shadow: 0 12px 32px rgba(11, 18, 32, 0.24);
+}
+
+.navy-card,
+.premium-card {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.navy-card-interactive:hover,
+.premium-card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.premium-subtle {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.navy-input,
+.premium-input {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.navy-input::placeholder,
+.premium-input::placeholder {
+  color: var(--text-muted);
+}
+
+.navy-input:focus,
+.premium-input:focus {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(49, 94, 244, 0.22);
+}
+
+.premium-text-primary { color: var(--text-primary); }
+.premium-text-secondary { color: var(--text-secondary); }
+.premium-text-muted { color: var(--text-muted); }
+.premium-text-link { color: var(--text-link); }
+
+.btn-royal {
+  background-color: var(--brand-primary);
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.btn-royal:hover:not(:disabled) {
+  background-color: var(--brand-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.badge-brand {
+  background-color: var(--brand-tint);
+  color: var(--text-link);
+  border: 1px solid var(--border-strong);
+}
+
+.badge-success {
+  background-color: var(--status-success-bg);
+  color: var(--status-success);
+  border: 1px solid var(--status-success-border);
+}
+
+.badge-warning {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning);
+  border: 1px solid var(--status-warning-border);
+}
+
+.badge-error {
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+  border: 1px solid var(--status-error-border);
+}
+
+/* Ensure crisp light paper inside the printable/previewed A4 Resume canvas */
+.resume-paper-surface {
+  background-color: #ffffff !important;
+  color: #0B1220 !important;
+}
+
+/* Custom clean scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 150, 168, 0.45);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 150, 168, 0.72);
+}
+
+@media print {
+  body {
+    background: white !important;
+    background-image: none !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

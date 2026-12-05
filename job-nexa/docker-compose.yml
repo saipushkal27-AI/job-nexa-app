@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - REDIS_URL=redis://redis:6379
+      - DB_DATA_FILE=/data/db/data.json
+      - DB_BACKUP_DIR=/data/backups
+      - ALLOW_DEMO_SWITCH=false
+      - ENABLE_DEV_ENDPOINTS=false
+    env_file:
+      - .env.production.example
+    volumes:
+      - nexcareer_data:/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - nexcareer_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  nexcareer_data:
+  nexcareer_redis:
